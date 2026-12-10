@@ -19,7 +19,7 @@ mvn compile exec:java -Dexec.mainClass="com.mycompany.ejercicios.Ejercicios"
 ### Parte 1: Ejercicios de lógica (`Ejercicios.java`)
 - [x] **1.1 Estadísticas de un arreglo:** calcula el mayor, menor, promedio con dos decimales y cantidad de números pares sin usar streams ni `Arrays.sort`.
 - [x] **1.2 Palíndromo:** método `esPalindromo(String texto)` que valida si una frase se lee igual al derecho y al revés ignorando mayúsculas y espacios.
-- [ ] **1.3 Contador de palabras:** pendiente.
+- [x] **1.3 Contador de palabras:** método `contarPalabras(String frace)` que devuelve un `Map<String, Integer>` con la frecuencia de cada palabra sin distinguir mayúsculas de minúsculas.
 - [ ] **1.4 Eliminar duplicados:** pendiente.
 - [ ] **1.5 Validar contraseña:** pendiente.
 
@@ -32,10 +32,11 @@ mvn compile exec:java -Dexec.mainClass="com.mycompany.ejercicios.Ejercicios"
 ---
 
 ## Colecciones utilizadas y justificación
-- En los puntos **1.1** y **1.2** se utilizaron arreglos nativos (`int[]`) y `String` con ciclos `for`, ya que la cantidad de elementos era fija y no requería estructuras dinámicas.
-- *(Se actualizará esta sección al avanzar al 1.3 y a la Parte 2 con el uso de `Map`, `List`, etc.).*
+- **1.1 y 1.2:** se utilizaron arreglos nativos (`int[]`) y `String` con ciclos `for` al tratarse de datos de tamaño fijo.
+- **1.3:** se utilizó `Map<String, Integer>` implementado con `LinkedHashMap` porque permite asociar cada palabra única (clave) con su cantidad de apariciones (valor) y, a diferencia de `HashMap`, conserva el orden en que las palabras aparecen por primera vez.
+- *(Se actualizará esta sección al avanzar al 1.4 y a la Parte 2).*
 
 ---
 
 ## Dificultades encontradas
-- Primer acercamiento a la sintaxis de Java: declaración de arreglos (`int[]`), uso de ciclos `for`, anidación de llaves `{ }`, formateo de decimales con `printf` y diferencia entre métodos `void` y métodos con `return`.
+- Primer acercamiento a la sintaxis de Java: declaración de arreglos (`int[]`), uso de ciclos `for`, anidación de llaves `{ }`, formateo de decimales con `printf`, diferencia entre `void` y `return`, y uso de `Map` (`containsKey`, `get`, `put`).
