@@ -1,42 +1,44 @@
 # Prueba práctica de Java - Nivel básico
 
+## Requisitos y versión de Java
+- Java 25 (OpenJDK 25.0.3 - Eclipse Temurin)
+- Apache NetBeans / Maven
+
 ## Cómo compilar y ejecutar
 
-### Desde Apache NetBeans
-1. Abrir el proyecto `Ejercicios` en Apache NetBeans.
-2. Ir a `Source Packages` → `com.mycompany.ejercicios` → `Ejercicios.java`.
-3. Ejecutar el archivo con `Shift + F6` (o clic derecho → **Run File**).
+Desde NetBeans:
+1. Abrir el proyecto `Ejercicios`.
+2. Abrir `src/main/java/com/mycompany/ejercicios/Ejercicios.java`.
+3. Ejecutar con `Shift + F6` (Run File).
 
-### Desde la terminal (con Maven)
+Desde la terminal (en la raíz del proyecto):
 ```bash
 mvn compile exec:java -Dexec.mainClass="com.mycompany.ejercicios.Ejercicios"
 ```
 
----
+## Partes completadas
 
-## Estado de avance
+### Parte 1 - Ejercicios de lógica (`Ejercicios.java`)
+- 1.1 Estadísticas de un arreglo: completado (mayor, menor, promedio y cantidad de pares sin usar streams ni `Arrays.sort`).
+- 1.2 Palíndromo: completado (`esPalindromo` ignorando espacios y mayúsculas).
+- 1.3 Contador de palabras: completado (`contarPalabras` devolviendo un `Map<String, Integer>`).
+- 1.4 Eliminar duplicados: completado (`eliminarDuplicados` conservando el orden original).
+- 1.5 Validar contraseña: completado (`validarContrasena` indicando qué regla no cumple).
 
-### Parte 1: Ejercicios de lógica (`Ejercicios.java`)
-- [x] **1.1 Estadísticas de un arreglo:** calcula el mayor, menor, promedio con dos decimales y cantidad de números pares sin usar streams ni `Arrays.sort`.
-- [x] **1.2 Palíndromo:** método `esPalindromo(String texto)` que valida si una frase se lee igual al derecho y al revés ignorando mayúsculas y espacios.
-- [x] **1.3 Contador de palabras:** método `contarPalabras(String frace)` que devuelve un `Map<String, Integer>` con la frecuencia de cada palabra sin distinguir mayúsculas de minúsculas.
-- [ ] **1.4 Eliminar duplicados:** pendiente.
-- [ ] **1.5 Validar contraseña:** pendiente.
+### Parte 2 - Inventario de una tienda
+- 2.1 Modelo: iniciado con `Categoria` y `Producto` en `com.campuslands.tienda.model`.
+- Pendiente por terminar: `DetalleVenta`, `Venta`, excepciones propias, servicios y menú de consola.
 
-### Parte 2: Mini proyecto - Inventario de una tienda
-- [ ] Pendiente por iniciar.
+### Parte 3 - Opcional
+- Pendiente.
 
-### Parte 3: Opcional
-- [ ] Pendiente por definir según el tiempo disponible.
-
----
-
-## Colecciones utilizadas y justificación
-- **1.1 y 1.2:** se utilizaron arreglos nativos (`int[]`) y `String` con ciclos `for` al tratarse de datos de tamaño fijo.
-- **1.3:** se utilizó `Map<String, Integer>` implementado con `LinkedHashMap` porque permite asociar cada palabra única (clave) con su cantidad de apariciones (valor) y, a diferencia de `HashMap`, conserva el orden en que las palabras aparecen por primera vez.
-- *(Se actualizará esta sección al avanzar al 1.4 y a la Parte 2).*
-
----
+## Colecciones utilizadas y por qué
+- `int[]`: en los ejercicios 1.1 y 1.4 porque el enunciado trabaja con arreglos de tamaño fijo.
+- `LinkedHashMap<String, Integer>`: en el 1.3 para guardar cada palabra sin repetir y con su conteo, manteniendo el orden en que aparecen en la frase (a diferencia de `HashMap`).
+- `ArrayList<Integer>` y `ArrayList<String>`: en el 1.4 y 1.5 porque antes de recorrer los datos no se sabe cuántos elementos únicos o cuántos errores de validación van a quedar.
 
 ## Dificultades encontradas
-- Primer acercamiento a la sintaxis de Java: declaración de arreglos (`int[]`), uso de ciclos `for`, anidación de llaves `{ }`, formateo de decimales con `printf`, diferencia entre `void` y `return`, y uso de `Map` (`containsKey`, `get`, `put`).
+- Recordar el uso correcto de las llaves `{ }` para cerrar ciclos `for`, condicionales `if` y métodos separados dentro de la clase.
+- Diferenciar entre el índice (`i`) y el valor guardado en el arreglo (`numeros[i]`), y entre métodos `void` y métodos que devuelven un valor con `return`.
+- Formatear decimales con `printf` y manejar `Map` (`containsKey`, `get`, `put`) por primera vez.
+- Configurar la estructura de paquetes y clases para la Parte 2 en NetBeans.

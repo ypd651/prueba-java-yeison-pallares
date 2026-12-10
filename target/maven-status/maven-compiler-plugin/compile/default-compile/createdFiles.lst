@@ -1,1 +1,5 @@
+com\campuslands\tienda\model\Categoria.class
+com\campuslands\tienda\model\Producto.class
+com\campuslands\tienda\model\DetalleVenta.class
+com\campuslands\tienda\model\Venta.class
 com\mycompany\ejercicios\Ejercicios.class

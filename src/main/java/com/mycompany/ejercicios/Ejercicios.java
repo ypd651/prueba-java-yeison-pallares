@@ -4,12 +4,14 @@
 
 package com.mycompany.ejercicios;
 import java.util.Arrays;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
  *
- * Ejercicios
+ * Ejercici 1.1 -> 1.5
  */
 
 public class Ejercicios {
@@ -27,6 +29,14 @@ public class Ejercicios {
         // -- PUNTO 1.3 --
         String frace = "El perro y el gato";
         System.out.println(contarPalabras(frace));
+        
+        // -- PUNTO 1.4 --
+        int[] duplicados = {3, 1, 3, 2, 1, 5};
+        System.out.println(Arrays.toString(eliminarDuplicados(duplicados)));
+        
+        // -- PUNTO 1.5 --
+        System.out.printf("\"%s\" -> %s%n", "campus2026", validarContrasenia("campus2026"));
+        System.out.printf("\"%s\" -> %s%n", "Campus2026", validarContrasenia("Campus2026"));
     }
     
     // solucion 1.1
@@ -98,5 +108,69 @@ public class Ejercicios {
         
         return conteo;
     }
+    
+    // Solucion 1.4
+    public static int[] eliminarDuplicados(int[] numeros) {
+        // Generar una lista de enteros
+        List<Integer> unicos = new ArrayList<>();
+        
+        // Evitar duplicados
+        for (int i = 0; i < numeros.length; i++) {
+            if (!unicos.contains(numeros[i])) {
+                unicos.add(numeros[i]);
+            }
+        }
+        
+        // Lista con los numeros exactos
+        int[] resultado = new int[unicos.size()];
+        
+        // Lista final
+        for (int i = 0; i < unicos.size(); i++) {
+            resultado[i] = unicos.get(i);
+        }
+
+        return resultado;
+    }
+        
+    // Solucion 1.5
+    public static String validarContrasenia(String contrasenia) {
+        // Variables
+        boolean tieneMayuscula = false;
+        boolean tieneMinuscula = false;
+        boolean tieneNumero = false;
+        
+        for (int i = 0; i < contrasenia.length(); i++) {
+            // Lee la contrasenia
+            char c = contrasenia.charAt(i);
+            
+            // Establecer segun el caso
+            if (Character.isUpperCase(c)) {
+                tieneMayuscula = true;
+            } else if (Character.isLowerCase(c)) {
+                tieneMinuscula = true;
+            } else if (Character.isDigit(c)) {
+                tieneNumero = true;
+            }
+        }
+        
+        // Minimo 8 caracteres
+        List<String> errores = new ArrayList<>();
+            if (contrasenia.length() < 8) {
+                errores.add("minimo 8 caracteres");
+            }
+            if (!tieneMayuscula) {
+                errores.add("Necesita almenos una mayuscula");
+            }
+            if (!tieneMinuscula) {
+                errores.add("Necesita almenos una minuscula");
+            }
+            if (!tieneNumero) {
+                errores.add("Necesita almenos un numero");
+            }
+            if (errores.isEmpty()) {
+                return "Valida";
+            }
+            return "No Valida: " + String.join(", ", errores);
+        }
     
 }
