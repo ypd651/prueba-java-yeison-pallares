@@ -1,5 +1,9 @@
-com\campuslands\tienda\model\Categoria.class
 com\campuslands\tienda\model\Producto.class
+com\campuslands\tienda\exception\ProductoNoEncontradoException.class
+com\campuslands\tienda\exception\StockInsuficienteException.class
+com\campuslands\tienda\exception\ProductoDuplicadoException.class
+com\campuslands\tienda\service\InventarioService.class
+com\campuslands\tienda\model\Categoria.class
 com\campuslands\tienda\model\DetalleVenta.class
 com\campuslands\tienda\model\Venta.class
 com\mycompany\ejercicios\Ejercicios.class
